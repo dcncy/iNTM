@@ -2,157 +2,114 @@
 
 # iNTM
 
-**Intelligent Network Traffic Monitor · Built for macOS**
+**Network Traffic Monitor & App Firewall · Built for macOS**
 
-[![Latest Release](https://img.shields.io/badge/version-2.5.x-blue.svg)](https://github.com/dcncy/iNTM/releases)
+[![Latest Version](https://img.shields.io/badge/version-2.6.0-blue.svg)](https://apps.apple.com/app/intm/id6758553441)
 [![macOS](https://img.shields.io/badge/macOS-15.0+-orange.svg)](https://www.apple.com/macos)
-[![Swift](https://img.shields.io/badge/Swift-5.9-orange.svg)](https://swift.org)
+
+[Download on the App Store](https://apps.apple.com/app/intm/id6758553441) · [Official Website](https://intm.opcdrive.com/)
 
 [简体中文](README.zh-CN.md) | English
 
 </div>
 
----
-
-## ✨ Core Features
+## Core Features
 
 ### 📊 Real-time Traffic Monitoring
-- **System-Level Statistics**: Accurately capture all network activities
-- **Per-Application Analysis**: Track upload/download speed and traffic for each app
-- **Menu Bar Display**: Real-time network speed in status bar
-- **Historical Data Tracking**: Complete traffic history and trend analysis
-- **Smart Caching**: Optimized LRU cache for performance
+
+- **System-Level Statistics**: View your Mac's current upload and download speeds and accumulated traffic in the dashboard.
+- **Per-Application Analysis**: Track upload and download speeds and traffic usage for individual apps to see which ones use your network.
+- **Menu Bar Display**: Keep current upload and download speeds visible in the menu bar while working in other apps.
+- **Historical Data Tracking**: Review system and app traffic across time ranges and compare usage trends over time.
+- **Smart Caching**: LRU caches reuse DNS and GeoIP results to reduce repeated lookups.
 
 ### 🔍 Connection Details
-- **Live Connection List**: View all active network connections
-- **Process Identification**: Automatically identify the app for each connection
-- **Domain Resolution**: Smart DNS resolution to display domains instead of IPs
-- **Connection Info**: Protocol type, ports, and traffic statistics at a glance
+
+- **Live Connection List**: Inspect active network connections by app and see the remote endpoints they communicate with.
+- **Process Identification**: Identify the application associated with each connection to understand where network activity comes from.
+- **Domain Resolution**: Use reverse DNS lookups to display available domain names alongside IP addresses.
+- **Connection Info**: View protocol types, local and remote addresses and ports, and upload and download traffic for each connection.
 
 ### 🛡️ Firewall Rules
-- **Application-Level Firewall**: Fine-grained control based on apps, domains, IPs, and ports
-- **Rule Group Management**: Flexible rule grouping and priority settings
-- **Real-time Decisions**: Millisecond-level firewall rule evaluation
+
+- **Application-Level Firewall**: Allow or block connections using rules based on applications, domains, IP addresses, and ports.
+- **Rule Group Management**: Organize rules into groups, enable or disable groups, and set group and rule priorities to control evaluation order.
+- **Real-time Decisions**: Evaluate new connections against enabled rules in the network extension and apply allow or block decisions.
 
 ### 📈 Traffic Analysis
-- **Data Persistence**: High-performance storage based on GRDB/SQLite
-- **Smart Aggregation**: Automatic aggregation by application and time dimensions
-- **Visualization**: Clear charts showing traffic trends
-- **Data Export**: Export traffic data for analysis
+
+- **Data Persistence**: Store traffic statistics and connection records locally using GRDB and SQLite for later review.
+- **Smart Aggregation**: Aggregate traffic by application and time range to compare usage across different periods.
+- **Visualization**: Explore traffic trends and usage distribution through charts and app statistics.
+- **Backup and Restore**: Export local data as a ZIP backup and restore it from a backup file.
+
+### 🌍 Connection Map & GeoIP
+
+- **Per-App Connection Map**: Explore the geographic locations associated with an app's remote IP addresses on a map.
+- **Offline Country and ASN Lookups**: Built-in DB-IP Country Lite and ASN Lite databases provide country, autonomous system, and organization information locally.
+- **Optional City Database**: Download DB-IP City Lite to add offline city, region, and coordinate lookups for maps and connection details.
+- **Local Lookup First**: Use local GeoIP data where available, with online queries to fill in missing information when needed.
+- **Window Controls**: Maximize or restore the main window directly from the map view to adjust the space available for exploring connections.
 
 ### 🎨 Native macOS Experience
-- **SwiftUI Interface**: Fully native macOS design
-- **Menu Bar Integration**: Convenient quick access from status bar
-- **Dark Mode Support**: Automatic adaptation to system appearance
-- **High Performance**: System-level monitoring based on NetworkExtension
 
----
+- **SwiftUI Interface**: A native interface built with SwiftUI and familiar macOS windows and controls.
+- **Menu Bar Integration**: Open the monitoring panel from the menu bar and optionally hide the Dock icon for menu bar use.
+- **Dark Mode Support**: Adapt to the system's light or dark appearance.
+- **System-Level Monitoring**: Use Apple's NetworkExtension framework for traffic monitoring and firewall rule evaluation.
+- **Efficient Data Processing**: Reuse cached results and aggregated statistics to reduce repeated queries and data processing.
 
-## 📸 Screenshots
+## Screenshots
 
 <table>
   <tr>
-    <td colspan="2" align="center"><b>Dashboard - Real-time Traffic Monitoring</b></td>
+    <td colspan="2" align="center"><b>Dashboard & Menu Bar</b></td>
   </tr>
   <tr>
-    <td width="50%"><img src="screenshots/en/dashboard-01.png" alt="Dashboard Overview"></td>
-    <td width="50%"><img src="screenshots/en/bar-01.png" alt="StatusBar Details"></td>
-  </tr>
-
-  <tr>
-    <td colspan="2" align="center"><b>Traffic Statistics & Live Connections</b></td>
+    <td width="50%"><img src="screenshots/en/dashboard-01.png" alt="Network dashboard"></td>
+    <td width="50%"><img src="screenshots/en/bar-01.png" alt="Menu bar monitoring panel"></td>
   </tr>
   <tr>
-    <td width="50%"><img src="screenshots/en/traffic-01.png" alt="Traffic Statistics"></td>
-    <td width="50%"><img src="screenshots/en/traffic-02.png" alt="Live Connections"></td>
-  </tr>
-
-  <tr>
-    <td colspan="2" align="center"><b>Firewall Rules & Management</b></td>
+    <td colspan="2" align="center"><b>Traffic History & Connection Statistics</b></td>
   </tr>
   <tr>
-    <td width="50%"><img src="screenshots/en/firewall-01.png" alt="Firewall Rules"></td>
-    <td width="50%"><img src="screenshots/en/firewall-02.png" alt="Rule Management"></td>
+    <td width="50%"><img src="screenshots/en/traffic-01.png" alt="Traffic history by app and time"></td>
+    <td width="50%"><img src="screenshots/en/traffic-02.png" alt="Connection statistics for an app"></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><b>App Firewall & Connection Map</b></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="screenshots/en/firewall-01.png" alt="App firewall and connections"></td>
+    <td width="50%"><img src="screenshots/en/firewall-02.png" alt="Map of an app's remote connections"></td>
   </tr>
 </table>
 
----
+## Installation
 
-## 📦 Download & Installation
+Requires **macOS 15.0 or later**.
 
-### System Requirements
-- macOS 15.0 or later (Sequoia and above)
+1. Install iNTM from the App Store and launch it.
+2. Follow the setup guide to install the network extension.
+3. If prompted, open **System Settings → General → Login Items & Extensions → Extensions → Network Extensions** and enable **iNTM Network Extension**.
+4. Allow network filtering when macOS requests permission.
 
-### Installation Steps
+## Trial & Paid Access
 
-1. **Download the App**
-   - [Download from Official Website](https://intm.opcdrive.com/)
-   - [Download on the App Store](https://apps.apple.com/app/intm/id6758553441)
+Core features require an active auto-renewable subscription or a lifetime purchase. Eligible subscriptions offer a **7-day free trial**. Prices, trial eligibility, and renewal terms are shown in the App Store purchase confirmation. You can manage or cancel subscriptions in your App Store account settings.
 
-2. **Install the App**
-   - Mount the downloaded DMG file
-   - Drag iNTM to Applications folder
-   - Launch the app
+## Privacy
 
-3. **Grant Permissions**
-   - The app will request network monitoring permissions
-   - Approve the system extension in "System Settings → Privacy & Security"
+Traffic statistics and connection records are processed and stored locally on your Mac. Connectivity checks, public IP lookup, GeoIP, database downloads, and secure DNS may contact external services. Lookup requests contain the necessary IPs, domains, or DNS queries; packet contents, passwords, and browsing contents are not uploaded.
 
----
+[Privacy Policy](https://intm.opcdrive.com/privacy) · [Terms of Use](https://intm.opcdrive.com/eula)
 
-## 📄 License
+## Feedback
 
-This project is **proprietary and closed-source software**. All rights reserved.
+Report problems or suggest features through [GitHub Issues](https://github.com/dcncy/iNTM/issues). Include your macOS and iNTM versions and reproduction steps, and remove sensitive information from screenshots and logs.
 
-### Copyright Notice
+## License
+
+iNTM is proprietary closed-source software. See [LICENSE](LICENSE) and [Third-Party Licenses](THIRD_PARTY_LICENSES.md).
 
 Copyright © 2025-2026 iNTM. All rights reserved.
-
-This software and its documentation are protected by copyright law and international treaties. Unauthorized reproduction or distribution of this software, or any portion of it, may result in severe civil and criminal penalties, and will be prosecuted to the maximum extent possible under the law.
-
-### Third-Party Components
-
-iNTM uses the following open-source projects:
-
-- [GRDB.swift](https://github.com/groue/GRDB.swift) - SQLite toolkit (MIT)
-- [Factory](https://github.com/hmlongco/Factory) - Dependency injection framework (MIT)
-- [Sparkle](https://github.com/sparkle-project/Sparkle) - Auto-update framework (MIT)
-- [SwiftUI-Introspect](https://github.com/siteline/SwiftUI-Introspect) - SwiftUI debugging tools (MIT)
-- [ZIPFoundation](https://github.com/weichsel/ZIPFoundation) - ZIP archive tools (MIT)
-- [swift-log](https://github.com/apple/swift-log) - Logging framework (Apache 2.0)
-- [swift-collections](https://github.com/apple/swift-collections) - Advanced collections (Apache 2.0)
-
-See [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) for details.
-
----
-
-## 🤝 Feedback & Suggestions
-
-We welcome feedback and feature suggestions!
-
-- **Bug Reports**: [GitHub Issues](https://github.com/dcncy/iNTM/issues)
-- **Documentation**: See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
-
-**Note**: iNTM is closed-source software. We do not accept code contributions, but we highly value user feedback and feature suggestions.
-
----
-
-## 📮 Contact
-
-- **Official Website**: [https://intm.opcdrive.com/](https://intm.opcdrive.com/)
-
----
-
-## ⚠️ Disclaimer
-
-This software is provided "as is" without warranty of any kind, express or implied. In no event shall the authors or copyright holders be liable for any claim, damages, or other liability.
-
----
-
-<div align="center">
-
-**Built with ❤️ and Swift**
-
-Copyright © 2025-2026 iNTM. All rights reserved.
-
-</div>

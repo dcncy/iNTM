@@ -1,123 +1,21 @@
 # Third-Party Licenses
 
-iNTM uses the following excellent open-source projects. We are grateful to these authors and contributors.
+iNTM uses the following components and data. Each is governed by its own license.
 
----
+| Component | Author / Provider | License |
+|---|---|---|
+| [GRDB.swift](https://github.com/groue/GRDB.swift) | Gwendal Roué | [MIT](https://opensource.org/license/mit) |
+| [Factory](https://github.com/hmlongco/Factory) | Michael Long | [MIT](https://opensource.org/license/mit) |
+| [SwiftUI-Introspect](https://github.com/siteline/SwiftUI-Introspect) | Siteline | [MIT](https://opensource.org/license/mit) |
+| [ZIPFoundation](https://github.com/weichsel/ZIPFoundation) | Thomas Zoechling | [MIT](https://opensource.org/license/mit) |
+| [swift-log](https://github.com/apple/swift-log) | Apple Inc. and the Swift project authors | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
+| [swift-collections](https://github.com/apple/swift-collections) | Apple Inc. and the Swift project authors | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
+| [SwiftGlass](https://github.com/1998code/SwiftGlass) | MING | [MIT](https://opensource.org/license/mit) |
+| [MaxMindDBSwift](https://github.com/SunboyGo/MaxMindDBSwift) | SunboyGo | MIT, declared in its README |
+| [DB-IP Lite](https://db-ip.com/db/lite.php) | DB-IP | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
-## 1. GRDB.swift
+GeoIP data is provided by [DB-IP](https://db-ip.com). iNTM includes Country Lite and ASN Lite databases and supports downloading City Lite.
 
-- **Author**: Gwendal Roué
-- **License**: MIT License
-- **Repository**: https://github.com/groue/GRDB.swift
-- **Purpose**: SQLite database toolkit for persistent storage and efficient querying of traffic data
-- **License Summary**:
-  - ✅ Commercial use allowed
-  - ✅ Modification and distribution allowed
-  - ⚠️ Must retain copyright and license notices
+MaxMindDBSwift declares MIT in its [pinned README](https://github.com/SunboyGo/MaxMindDBSwift/blob/67d5bd125d2d1b9a1ba906cbe9bf2918bd0d03be/README.md#license), but that revision does not include the referenced LICENSE file.
 
----
-
-## 2. Factory
-
-- **Author**: Michael Long
-- **License**: MIT License
-- **Repository**: https://github.com/hmlongco/Factory
-- **Purpose**: Swift dependency injection framework for managing application dependencies and module decoupling
-- **License Summary**:
-  - ✅ Commercial use allowed
-  - ✅ Modification and distribution allowed
-  - ⚠️ Must retain copyright and license notices
-
----
-
-## 3. Sparkle
-
-- **Author**: Sparkle Project
-- **License**: MIT License
-- **Repository**: https://github.com/sparkle-project/Sparkle
-- **Purpose**: macOS application auto-update framework for providing convenient software update experience
-- **License Summary**:
-  - ✅ Commercial use allowed
-  - ✅ Modification and distribution allowed
-  - ⚠️ Must retain copyright and license notices
-
----
-
-## 4. SwiftUI-Introspect
-
-- **Author**: Siteline
-- **License**: MIT License
-- **Repository**: https://github.com/siteline/SwiftUI-Introspect
-- **Purpose**: SwiftUI view introspection tool for accessing and customizing underlying AppKit components
-- **License Summary**:
-  - ✅ Commercial use allowed
-  - ✅ Modification and distribution allowed
-  - ⚠️ Must retain copyright and license notices
-
----
-
-## 5. ZIPFoundation
-
-- **Author**: Thomas Zoechling
-- **License**: MIT License
-- **Repository**: https://github.com/weichsel/ZIPFoundation
-- **Purpose**: ZIP archive handling library for data export and archiving functionality
-- **License Summary**:
-  - ✅ Commercial use allowed
-  - ✅ Modification and distribution allowed
-  - ⚠️ Must retain copyright and license notices
-
----
-
-## 6. swift-log
-
-- **Author**: Apple Inc. and the Swift project authors
-- **License**: Apache License 2.0
-- **Repository**: https://github.com/apple/swift-log
-- **Purpose**: Apple's official logging API providing a unified logging interface for applications
-- **License Summary**:
-  - ✅ Commercial use allowed
-  - ✅ Modification and distribution allowed
-  - ⚠️ Must retain copyright and license notices
-  - ⚠️ Must state modifications
-
----
-
-## 7. swift-collections
-
-- **Author**: Apple Inc. and the Swift project authors
-- **License**: Apache License 2.0
-- **Repository**: https://github.com/apple/swift-collections
-- **Purpose**: Apple's official advanced collection types library providing efficient data structures (Deque, OrderedSet, etc.)
-- **License Summary**:
-  - ✅ Commercial use allowed
-  - ✅ Modification and distribution allowed
-  - ⚠️ Must retain copyright and license notices
-  - ⚠️ Must state modifications
-
----
-
-## License Overview
-
-### MIT License Key Terms
-- Free to use, copy, modify, merge, publish, distribute, sublicense, and sell the software
-- Only requirement is to include the original copyright notice and license notice in all copies
-- Software is provided "as is" without warranty of any kind
-
-### Apache License 2.0 Key Terms
-- Free to use, copy, modify, and distribute the software (including commercial use)
-- Must retain copyright notices, license notices, and state any modifications made
-- Provides patent grant protection
-- Software is provided "as is" without warranty of any kind
-
-### Full License Texts
-- MIT License: https://opensource.org/licenses/MIT
-- Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
-
----
-
-## Acknowledgments
-
-We are grateful to all open-source project authors and contributors. Your hard work makes iNTM possible. The selfless dedication of the open-source community drives the entire software industry forward.
-
-If you find any omissions or inaccuracies, please let us know via [GitHub Issues](https://github.com/yourusername/iNTM/issues).
+Please retain the applicable copyright, license, and attribution notices when redistributing these components or data.
