@@ -1,115 +1,120 @@
 <div align="center">
 
+<img src="assets/app-icon.png" width="96" height="96" alt="iNTM app icon">
+
 # iNTM
 
-**Network Traffic Monitor & App Firewall · Built for macOS**
+**See where your Mac connects. Decide what gets through.**
 
-[![Latest Version](https://img.shields.io/badge/version-2.6.0-blue.svg)](https://apps.apple.com/app/intm/id6758553441)
-[![macOS](https://img.shields.io/badge/macOS-15.0+-orange.svg)](https://www.apple.com/macos)
+Network traffic monitor and app firewall for macOS.
 
-[Download on the App Store](https://apps.apple.com/app/intm/id6758553441) · [Official Website](https://intm.opcdrive.com/)
+[![macOS 14 or later](https://img.shields.io/badge/macOS-14%2B-147ce5?style=flat-square)](https://apps.apple.com/app/intm/id6758553441)
+[![Free with in-app purchases](https://img.shields.io/badge/Free-with_in--app_purchases-347d39?style=flat-square)](https://intm.opcdrive.com/editions)
 
-[简体中文](README.zh-CN.md) | English
+**[Get iNTM on the Mac App Store](https://apps.apple.com/app/intm/id6758553441)** · [Explore the interactive demo](https://intm.opcdrive.com/) · [Get help](https://intm.opcdrive.com/faq)
+
+English · [简体中文](README.zh-CN.md)
 
 </div>
 
-## Core Features
+![iNTM 3.0 workspace with an expandable app and domain list, upload and download charts, and live app speeds](screenshots/v3/01-realtime-overview.png)
 
-### 📊 Real-time Traffic Monitoring
+iNTM brings live traffic, app connections, history, and firewall controls into one native workspace. Find the app using your bandwidth, expand its destinations, and decide which connections to allow or block.
 
-- **System-Level Statistics**: View your Mac's current upload and download speeds and accumulated traffic in the dashboard.
-- **Per-Application Analysis**: Track upload and download speeds and traffic usage for individual apps to see which ones use your network.
-- **Menu Bar Display**: Keep current upload and download speeds visible in the menu bar while working in other apps.
-- **Historical Data Tracking**: Review system and app traffic across time ranges and compare usage trends over time.
-- **Smart Caching**: LRU caches reuse DNS and GeoIP results to reduce repeated lookups.
+**Basic features are free forever.** Pro adds longer history, more firewall modes, connection-specific rules, and display customization. The screenshots show iNTM 3.0 in English and include Pro features. [Compare Free and Pro](#free-and-pro) · [View all screenshots](screenshots/README.md).
 
-### 🔍 Connection Details
+## Find the app behind the traffic
 
-- **Live Connection List**: Inspect active network connections by app and see the remote endpoints they communicate with.
-- **Process Identification**: Identify the application associated with each connection to understand where network activity comes from.
-- **Domain Resolution**: Use reverse DNS lookups to display available domain names alongside IP addresses.
-- **Connection Info**: View protocol types, local and remote addresses and ports, and upload and download traffic for each connection.
+Sort apps by upload, download, or recent activity. Expand an app into domains and individual endpoints, or search by app name, domain, or IP address. Select an app to inspect its live traffic, connection protocols and ports, and local app identity and code-signing information.
 
-### 🛡️ Firewall Rules
+![An app selected in iNTM, with its live traffic chart and TCP and UDP connection details](screenshots/v3/02-per-app-live-connections.png)
 
-- **Application-Level Firewall**: Allow or block connections using rules based on applications, domains, IP addresses, and ports.
-- **Rule Group Management**: Organize rules into groups, enable or disable groups, and set group and rule priorities to control evaluation order.
-- **Real-time Decisions**: Evaluate new connections against enabled rules in the network extension and apply allow or block decisions.
+## Control access from the same workspace
 
-### 📈 Traffic Analysis
+Block or unblock a supported app directly from its row in Blocklist mode. With Pro, add allow or block rules for domains, IP addresses, IPv4 subnets, ports, protocols, and connection directions. Organize rules into groups, include subdomains, or set an expiration time.
 
-- **Data Persistence**: Store traffic statistics and connection records locally using GRDB and SQLite for later review.
-- **Smart Aggregation**: Aggregate traffic by application and time range to compare usage across different periods.
-- **Visualization**: Explore traffic trends and usage distribution through charts and app statistics.
-- **Backup and Restore**: Export local data as a ZIP backup and restore it from a backup file.
+![iNTM showing a blocked destination and a partially blocked parent app in its connection tree](screenshots/v3/03-granular-firewall.png)
 
-### 🌍 Connection Map & GeoIP
+Choose how unmatched connections are handled:
 
-- **Per-App Connection Map**: Explore the geographic locations associated with an app's remote IP addresses on a map.
-- **Offline Country and ASN Lookups**: Built-in DB-IP Country Lite and ASN Lite databases provide country, autonomous system, and organization information locally.
-- **Optional City Database**: Download DB-IP City Lite to add offline city, region, and coordinate lookups for maps and connection details.
-- **Local Lookup First**: Use local GeoIP data where available, with online queries to fill in missing information when needed.
-- **Window Controls**: Maximize or restore the main window directly from the map view to adjust the space available for exploring connections.
+| Mode | Behavior | Access |
+| --- | --- | --- |
+| **Blocklist** | Allow by default; block connections that match a block rule. | Free and Pro |
+| **Allowlist** | Block managed connections by default; allow those covered by an allow rule. | Pro |
+| **Approval** | Ask about unmatched managed connections outside system exemptions. Unanswered requests are allowed after the timeout. | Pro |
+| **Quiet** | Allow by default. Ask only about unmatched outbound connections from programs confirmed to lack a trusted certificate signature. | Pro |
 
-### 🎨 Native macOS Experience
+[Preview the mode picker](screenshots/v3/04-protection-modes.png) · [Firewall questions and current app limitations](https://intm.opcdrive.com/faq)
 
-- **SwiftUI Interface**: A native interface built with SwiftUI and familiar macOS windows and controls.
-- **Menu Bar Integration**: Open the monitoring panel from the menu bar and optionally hide the Dock icon for menu bar use.
-- **Dark Mode Support**: Adapt to the system's light or dark appearance.
-- **System-Level Monitoring**: Use Apple's NetworkExtension framework for traffic monitoring and firewall rule evaluation.
-- **Efficient Data Processing**: Reuse cached results and aggregated statistics to reduce repeated queries and data processing.
+## See where connections go
 
-## Screenshots
+Switch between all apps and one app to explore approximate remote IP locations. Connections at the same location share a route. Pro adds the connection list, country and city details, and route selection, with no fixed route-count limit for located positions.
 
-<table>
-  <tr>
-    <td colspan="2" align="center"><b>Dashboard & Menu Bar</b></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="screenshots/en/dashboard-01.png" alt="Network dashboard"></td>
-    <td width="50%"><img src="screenshots/en/bar-01.png" alt="Menu bar monitoring panel"></td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center"><b>Traffic History & Connection Statistics</b></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="screenshots/en/traffic-01.png" alt="Traffic history by app and time"></td>
-    <td width="50%"><img src="screenshots/en/traffic-02.png" alt="Connection statistics for an app"></td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center"><b>App Firewall & Connection Map</b></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="screenshots/en/firewall-01.png" alt="App firewall and connections"></td>
-    <td width="50%"><img src="screenshots/en/firewall-02.png" alt="Map of an app's remote connections"></td>
-  </tr>
-</table>
+![iNTM connection map with remote locations, traffic routes, and a connection list grouped by country](screenshots/v3/05-global-connection-map.png)
 
-## Installation
+Locations are IP-based estimates and may represent a CDN, proxy, or network gateway. Some connections cannot be located; drawing routes also requires an available location for your Mac. The lines illustrate endpoints rather than the physical path taken by packets.
 
-Requires **macOS 15.0 or later**.
+## Review usage over time
 
-1. Install iNTM from the App Store and launch it.
-2. Follow the setup guide to install the network extension.
-3. If prompted, open **System Settings → General → Login Items & Extensions → Extensions → Network Extensions** and enable **iNTM Network Extension**.
-4. Allow network filtering when macOS requests permission.
+Compare upload and download totals by app or by time. Start with today’s statistics for free; Pro extends the view to the last 24 hours, 7 days, 30 days, a year, or all available history. Inspect the apps using the most traffic and their top connections.
 
-## Trial & Paid Access
+![iNTM traffic history with cumulative upload and download totals and a chart grouped by time](screenshots/v3/08-time-traffic-history.png)
 
-Core features require an active auto-renewable subscription or a lifetime purchase. Eligible subscriptions offer a **7-day free trial**. Prices, trial eligibility, and renewal terms are shown in the App Store purchase confirmation. You can manage or cancel subscriptions in your App Store account settings.
+## Keep speeds in your menu bar
+
+See upload and download rates without opening the main window. Open the menu bar panel for a live chart and active apps, pin it when needed, or jump back to the workspace.
+
+![iNTM menu bar speeds and monitoring panel with a traffic chart and active apps](screenshots/v3/09-menubar-monitor.png)
+
+Built with SwiftUI and AppKit, iNTM supports light and dark appearance, resizable panels, launch at login, menu bar operation, and **21 interface languages**. Manual local backup and restore are also available.
+
+## Free and Pro
+
+Pro includes all Free features.
+
+| Feature | Free | Pro |
+| --- | --- | --- |
+| Menu bar speeds, app traffic, domains, and endpoints | Included | Included |
+| Live trend window | Last 1 minute | Last 1, 3, 5, or 10 minutes |
+| Traffic history | Today, with automatic granularity | Today, last 24 hours, 7 days, 30 days, a year, or all time |
+| Firewall | Block or unblock entire supported apps in Blocklist mode | Four modes, connection-specific rules, explicit allow rules, and custom rule groups |
+| Connection map | Overview; up to 10 routes for one app or 100 across all apps at a time | All located positions with no fixed route-count limit, connection list, city details, and route highlighting |
+| Monitoring interval | 1 second | 0.5, 1, or 5 seconds |
+| Display settings | Default traffic colors, compact lists, and bytes per second | Custom colors, list density, speed units, and visibility of app trends and firewall shortcuts |
+
+Route counts refer to aggregated locations, not individual connections. The Free route allowance does not limit location markers or statistics. [Full edition comparison](https://intm.opcdrive.com/editions).
+
+Eligible subscribers can use **Pro free for 14 days**. The selected subscription then renews automatically unless canceled at least 24 hours before the trial or billing period ends. Lifetime Pro is a separate one-time purchase. Eligibility, actual trial duration, prices, and terms are shown in the App Store purchase confirmation. Manage subscriptions through your App Store account; restore purchases from the in-app Pro panel.
+
+## Get started
+
+Requires **macOS 14.0 or later**.
+
+1. [Install iNTM from the Mac App Store](https://apps.apple.com/app/intm/id6758553441).
+2. Launch the app and follow the setup guide: review the Privacy Policy, enable the iNTM network extension in macOS, and allow network filtering.
+3. Open the workspace to inspect traffic, or leave iNTM running in the menu bar.
+
+The setup guide adapts to your macOS version. For authorization, repair, restoring purchases, or removing the network extension, see the [FAQ](https://intm.opcdrive.com/faq).
 
 ## Privacy
 
-Traffic statistics and connection records are processed and stored locally on your Mac. Connectivity checks, public IP lookup, GeoIP, database downloads, and secure DNS may contact external services. Lookup requests contain the necessary IPs, domains, or DNS queries; packet contents, passwords, and browsing contents are not uploaded.
+Traffic history, connection records, and firewall rules are processed and stored locally on your Mac. No iNTM account is required, and iNTM does not provide cloud sync for traffic history or rules.
 
-[Privacy Policy](https://intm.opcdrive.com/privacy) · [Terms of Use](https://intm.opcdrive.com/eula)
+To identify domains and match rules, iNTM locally parses relevant DNS messages, TLS server names (SNI), and plaintext HTTP Host headers. It does not decrypt HTTPS or store or upload request bodies, webpage content, or passwords.
 
-## Feedback
+Some features use external services: public IP lookup, GeoIP enrichment and database updates, domain resolution, Public Suffix List updates, Apple maps, and App Store purchase verification. Location and related DNS queries may send the necessary public IP or domain after privacy consent. See the [Privacy Policy](https://intm.opcdrive.com/privacy) for services, request metadata, and consent details.
 
-Report problems or suggest features through [GitHub Issues](https://github.com/dcncy/iNTM/issues). Include your macOS and iNTM versions and reproduction steps, and remove sensitive information from screenshots and logs.
+## Help and feedback
 
-## License
+| Need | Where to go |
+| --- | --- |
+| Setup, firewall behavior, map locations, or purchases | [Frequently asked questions](https://intm.opcdrive.com/faq) |
+| Reproducible bug | [Report a bug](https://github.com/dcncy/iNTM/issues/new?template=bug_report.yml) |
+| Feature or workflow suggestion | [Request a feature](https://github.com/dcncy/iNTM/issues/new?template=feature_request.md) |
+| Private support or purchase details | [Contact support](https://intm.opcdrive.com/contact) |
 
-iNTM is proprietary closed-source software. See [LICENSE](LICENSE) and [Third-Party Licenses](THIRD_PARTY_LICENSES.md).
+Issues are public. Include your macOS version, iNTM version and build, and reproduction steps. Remove private IPs, domains, file paths, and account information from any screenshots or logs before posting.
 
-Copyright © 2025-2026 iNTM. All rights reserved.
+This repository is iNTM’s public product and feedback hub. The Mac app is proprietary closed-source software. See [LICENSE](LICENSE), [Third-Party Licenses](THIRD_PARTY_LICENSES.md), and the [End User License Agreement](https://intm.opcdrive.com/eula).
+
+Copyright © 2025–2026 iNTM. All rights reserved.

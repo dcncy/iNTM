@@ -1,0 +1,64 @@
+name: Bug report / 问题反馈
+description: Report a reproducible issue with iNTM / 反馈可复现的程序问题
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English and Chinese reports are welcome. Issues are public: remove private IPs, domains, usernames, file paths, and account details from screenshots and logs. Do not attach traffic databases or backups.
+
+        欢迎使用中文或英文。Issues 内容公开，请隐去截图和日志中的私密 IP、域名、用户名、文件路径和账户信息，不要上传流量数据库或备份。
+
+        Check the [FAQ / 常见问题](https://intm.opcdrive.com/faq) first. For private or purchase details, use [support / 联系支持](https://intm.opcdrive.com/contact).
+  - type: input
+    id: intm-version
+    attributes:
+      label: iNTM version and build / 版本与构建号
+      placeholder: "3.0.0 (build …)"
+    validations:
+      required: true
+  - type: input
+    id: macos-version
+    attributes:
+      label: macOS version / 系统版本
+      placeholder: "macOS 15.7"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected feature / 问题范围
+      options:
+        - Monitoring or menu bar / 实时监控或菜单栏
+        - Traffic history / 历史统计
+        - Firewall or connection requests / 防火墙或连接请求
+        - Connection map / 连接地图
+        - Setup or network extension / 引导或网络扩展
+        - Pro purchase or restore / Pro 购买或恢复
+        - Appearance or language / 外观或语言
+        - Other / 其他
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce / 复现步骤
+      description: Include the selected app, time range, or firewall mode when relevant. / 如有关联，请说明所选应用、时间范围或防火墙模式。
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior / 预期与实际结果
+      description: Include any on-screen error message. / 请提供界面中的错误提示。
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context / 补充信息
+      description: Optional redacted screenshots, relevant log excerpts, or VPN/proxy context. Never include payment receipts or credentials. / 可补充已脱敏截图、相关日志片段或 VPN、代理情况，不要上传付款凭证或凭据。

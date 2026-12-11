@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Help and FAQ / 使用帮助
+    url: https://intm.opcdrive.com/faq
+    about: Setup, firewall modes, map locations, and purchases / 授权、防火墙模式、地图位置与购买说明
+  - name: Private support / 私密支持
+    url: https://intm.opcdrive.com/contact
+    about: Contact support about private details or purchase issues / 涉及个人信息或购买信息时，请通过此入口联系支持
+  - name: Compare Free and Pro / 版本对比
+    url: https://intm.opcdrive.com/editions
+    about: Check included features and Pro access / 查看免费版与 Pro 的功能范围
